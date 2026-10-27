@@ -10,10 +10,10 @@ AI-assisted development tools and productivity extensions.
 
 | Tool | Role | Details |
 |------|------|---------|
-| [OpenCode](https://github.com/opencode-ai/opencode) | AI Coding Harness | Primary AI agent interface (Agnes). Drives workflow, skills, sub-agents, and tool orchestration. |
-| [Oh-My-Opencode-Slim](https://github.com/oh-my-opencode/oh-my-opencode-slim) | OpenCode Plugin | Workflow orchestration extension — skills, commands, and agent management. |
-| [Free LLM API](https://github.com/freellmapi/freellmapi) | AI Model Aggregator | Exposes AI models (including Agnes by Sapiens AI) via an OpenAI-compatible API. |
-| [Composio](https://github.com/ComposioHQ/composio) | MCP Aggregator | Aggregates multiple MCP servers into one, enabling external tool access from OpenCode. |
+| [OpenCode](https://opencode.ai/) | AI Coding Harness | Primary AI agent interface (Agnes). Drives workflow, skills, sub-agents, and tool orchestration. |
+| [Oh-My-Opencode-Slim](https://github.com/alvinunreal/oh-my-opencode-slim) | OpenCode Plugin | Workflow orchestration extension — skills, commands, and agent management. |
+| [Free LLM API](https://github.com/OuterSpacee/free-ai-apis) | AI Model Aggregator | Exposes AI models (including Agnes by Sapiens AI) via an OpenAI-compatible API. |
+| [Composio](https://composio.dev/) | MCP Aggregator | Aggregates multiple MCP servers into one, enabling external tool access from OpenCode. |
 
 ---
 
@@ -23,7 +23,7 @@ Hosting, storage, networking, and CI/CD platforms.
 
 | Tool | Role | Details |
 |------|------|---------|
-| [Floci](https://github.com/fiddi/floci) | Local AWS Emulator | Local AWS alternative for labs and learning — S3, DynamoDB, IAM, EC2, Lambda, and more. |
+| [Floci](https://floci.io/) | Local AWS Emulator | Local AWS alternative for labs and learning — S3, DynamoDB, IAM, EC2, Lambda, and more. |
 | [Cloudflare Pages](https://pages.cloudflare.com/) | Frontend Hosting | Production hosting for the React/Vite SPA. Global CDN, automatic CI from git. |
 | [Render](https://render.com/) | API Hosting | Hosts Node.js micro-APIs (AstrologyAPI, BookingAPI, PaymentAPI). Automatic builds from git. |
 | [Cloudflare R2](https://developers.cloudflare.com/r2/) | Object Storage | S3-compatible bucket for PDFs, images, and static assets. Zero egress fees. |
