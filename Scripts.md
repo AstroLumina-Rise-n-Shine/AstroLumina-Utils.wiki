@@ -4,15 +4,9 @@ Operational scripts in AstroLumina-Utils.
 
 [← Wiki Home](Home)
 
-> ⚠️ **Pending PR:** `bringup.sh` and `clean_branches.sh` are being moved
-> from the workspace root into this repository by a separate pull request.
-> This page documents the moved/target behavior (workspace-root detection,
-> `.github` inclusion, `--dry-run`, `fetch.prune=true`); verify against the
-> merged code after the PR lands.
-
 ---
 
-## bringup.sh — interactive bring-up, one environment at a time
+## from_zero_to_hero.sh — interactive bring-up, one environment at a time
 
 ### What it does
 
@@ -36,17 +30,17 @@ Brings up **one** AstroLumina environment (`development` | `staging` |
   basicAuth + routes, ServiceMonitors, standalone prometheus-adapter,
   Grafana dashboards; production only: the traefik-dashboard basicAuth
   Secret.
-- **Phase 5 — You:** open the ArgoCD UI and sync *this* environment's
+- **Phase 5 — You:** open the ArgoCD UI and sync _this_ environment's
   applications manually. The script never presses SYNC for you.
 
-### Workspace-root detection (after the move PR)
+### Workspace-root detection
 
 The script must know where the sibling repos live regardless of whether
 you call it from the workspace root or from inside `AstroLumina-Utils`:
 
 ```mermaid
 flowchart LR
-    A["bringup.sh called<br/>(as /workspace/bringup.sh or<br/>/workspace/AstroLumina-Utils/bringup.sh)"] --> B{"Script dir name ==<br/>AstroLumina-Utils?"}
+    A["from_zero_to_hero.sh called<br/>(as /workspace/from_zero_to_hero.sh or<br/>/workspace/AstroLumina-Utils/from_zero_to_hero.sh)"] --> B{"Script dir name ==<br/>AstroLumina-Utils?"}
     B -- "yes" --> C["WORKSPACE_ROOT =<br/>parent of the script dir"]
     B -- "no" --> D["WORKSPACE_ROOT =<br/>the script dir itself"]
     C --> E["Repo dirs:<br/>WORKSPACE_ROOT/AstroLumina-{Terraform,Ansible,ArgoCD,Monitoring}"]
@@ -61,7 +55,7 @@ flowchart LR
 
 ### Interactive design
 
-- Usage: `./bringup.sh [development|staging|production]` — with no
+- Usage: `./from_zero_to_hero.sh [development|staging|production]` — with no
   argument it asks (`development` is the default).
 - **One environment at a time**: the chosen environment also selects the
   Doppler config (`dev` / `stg` / `prd`), the cluster connection, and the
@@ -101,8 +95,7 @@ branches removed after PR merges).
 
 ### Workspace-root selection and hidden repos
 
-After the move PR the scan covers **every** repo — including the hidden
-`.github` repository:
+The scan covers **every** repo — including the hidden `.github` repository:
 
 ```mermaid
 flowchart TD
@@ -149,10 +142,10 @@ flowchart TD
   `pull --ff-only`. A checkout failure (dirty tree, no `main`/`master`)
   skips the repo; a failed fast-forward does not block the stale-branch
   scan.
-- **`--dry-run`** (added by the pending PR): lists every would-be action
-  — per-repo path, branch, fetch config, pull from/to, gone branches and
-  the branch deletions — **without changing anything**, so you can verify
-  before the interactive run.
+- **`--dry-run`**: lists every would-be action — per-repo path, branch,
+  fetch config, pull from/to, gone branches and the branch deletions —
+  **without changing anything**, so you can verify before the interactive
+  run.
 - **`.github` inclusion:** the hidden organization repo is scanned like
   every other sibling (`.[!.]*` glob), so stale branches there get the
   same cleanup.
@@ -172,7 +165,7 @@ flowchart TD
 
 ---
 
-## Validation (in the pending PR)
+## Validation
 
 - `bash -n` on both scripts
 - `shellcheck` where available
