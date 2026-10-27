@@ -1,152 +1,152 @@
 # Technology Stack — AstroLumina
 
-Lista completă de tehnologii, tooluri și servicii folosite în proiectul AstroLumina, organizate pe categorii.
+A complete inventory of technologies, tools, and services used across the AstroLumina project, organised by category.
 
 ---
 
 ## 🤖 AI & Productivity
 
-Tooluri utilizate pentru dezvoltare asistată de AI și productivitate.
+AI-assisted development tools and productivity extensions.
 
-| Tool | Rol | Detalii |
-|------|-----|---------|
-| [OpenCode](https://github.com/opencode-ai/opencode) | AI Coding Harness | Interfața principală de lucru cu agentul AI (Agnes). Ghidează fluxul de lucru, skill-urile, sub-agentele. |
-| [Oh-My-Opencode-Slim](https://github.com/oh-my-opencode/oh-my-opencode-slim) | Plugin OpenCode | Extensie pentru orchestrarea workflow-urilor, skill-uri, comandă și integrări suplimentare. |
-| [Free LLM API](https://github.com/freellmapi/freellmapi) | Aggregator modele AI | Expune modele AI (incluzând Agnes de la Sapiens AI) printr-un API compatibil OpenAI. |
-| [Composio](https://github.com/ComposioHQ/composio) | Aggregator MCPs | Aggregă mai mulți MCP servers într-un singur loc, facilitând accesul la tooluri externe din OpenCode. |
-
----
-
-## ☁️ Infrastructură & Cloud
-
-Platforme și servicii cloud folosite pentru găzduire, stocare, rețea și CI/CD.
-
-| Tool | Rol | Detalii |
-|------|-----|---------|
-| [Floci](https://github.com/fiddi/floci) | Emulator AWS local | Alternativă locală la AWS pentru lab-uri și învățare (S3, DynamoDB, IAM, EC2, Lambda, etc.). |
-| [Cloudflare Pages](https://pages.cloudflare.com/) | Host frontend | Găzduirea aplicației React/Vite în producție. CDN global, CI automat din git. |
-| [Render](https://render.com/) | Host API-uri | Găzduirea micro-API-urilor Node.js (AstrologyAPI, BookingAPI, PaymentAPI). Build automat din git. |
-| [Cloudflare R2](https://developers.cloudflare.com/r2/) | Stocare obiecte | Bucket S3-compatible pentru PDF-uri, imagini și alte resurse statice. Fără egress fees. |
-| [Supabase](https://supabase.com/) | Bază de date PostgreSQL | Alternativă la D2 pentru date structurate cu auth integrat. Folosită în anumite contexte. |
-| [Cloudflare D1](https://developers.cloudflare.com/d1/) | Bază de date SQLite | D1 este folosită pentru `event_attendees` (evenimente) — SQLite edge database prin Cloudflare. |
-| [Tailscale](https://tailscale.com/) | VPN peer-to-peer | Conexiuni securizate între mașinile din echipă fără expunere publică. |
-| [Tailscale MagicDNS](https://tailscale.com/kb/1081/magicdns) | DNS intern mesh | Rezolvare automată a numelor de host în rețeaua Tailscale (`*.ts.net`). |
-| [Doppler](https://doppler.com/) | Secret manager / Vault | Gestionarea variabilelor de mediu și secretelor pe toate mediile (dev/staging/prod). |
-| [GitHub Actions](https://github.com/features/actions) | CI/CD pipeline | Automatizări: lint, tests, security scans, image builds, deploy. |
-| [GitHub Packages](https://github.com/features/packages) | Artifact & image registry | Stocare imagini Docker și pachete npm. Registry privat pentru `ghcr.io`. |
-| [GitHub CodeQL](https://codeql.github.com/) | Scanare statică securitate | Analiză SAST integrată în GitHub — detectează vulnerabilități în cod. |
-| [Semgrep](https://semgrep.dev/) | Scanare statică cod | Reguli personalizate pentru catch-urile specifice proiectului (nu doar securitate). |
-| [Trivy](https://github.com/aquasecurity/trivy) | Scanare container/config | Vulnerabilități în imagini Docker și configurații Kubernetes/Helm. |
-| [Gitleaks](https://github.com/gitleaks/gitleaks) | Scanare credențiale | Detectează API keys, token-uri și secretn scrise accidental în cod. |
+| Tool | Role | Details |
+|------|------|---------|
+| [OpenCode](https://github.com/opencode-ai/opencode) | AI Coding Harness | Primary AI agent interface (Agnes). Drives workflow, skills, sub-agents, and tool orchestration. |
+| [Oh-My-Opencode-Slim](https://github.com/oh-my-opencode/oh-my-opencode-slim) | OpenCode Plugin | Workflow orchestration extension — skills, commands, and agent management. |
+| [Free LLM API](https://github.com/freellmapi/freellmapi) | AI Model Aggregator | Exposes AI models (including Agnes by Sapiens AI) via an OpenAI-compatible API. |
+| [Composio](https://github.com/ComposioHQ/composio) | MCP Aggregator | Aggregates multiple MCP servers into one, enabling external tool access from OpenCode. |
 
 ---
 
-## 💳 Servicii Externe & Integrații
+## ☁️ Infrastructure & Cloud
 
-Servicii terțe integrate în aplicație pentru funcționalități specifice.
+Hosting, storage, networking, and CI/CD platforms.
 
-| Service | Rol | Detalii |
-|---------|-----|---------|
-| [Stripe](https://stripe.com/) | Procesator plăți | Integrat inițial; migrat treptat către Revolut Pay pentru plata directă. |
-| [Revolut Pay](https://revolut.com/business/features/revolut-pay) | Procesator plăti | Principalul procesator actual. Merchant API + Embedded Checkout (Revolut JS SDK). |
-| [Resend](https://resend.com/) | Serviciu email | Trimitere emailuri de confirmare booking și livrare produse digitale. |
-| [Cal.com](https://cal.com/) | Booking sistem | Sincronizare sloturi disponibile pentru consultații (folosit de BookingAPI). |
-| [Sentry](https://sentry.io/) | Error tracking & tracing | Monitorizare erori în timp real, performance tracing, alertări pe toate mediile. |
-| [PostHog](https://posthog.com/) | Analytics & loguri | (necesar încă) Platformă de analytics open-source pentru tracking evenimente user și performanță. |
-| [RapidAPI — Astrologer](https://rapidapi.com/) | API astrologie | Serviciu terț accesat prin RapidAPI pentru calcule astrologice avansate (folosit de AstrologyAPI). |
-
----
-
-## 🖥️ Virtualizare & Servere
-
-Infrastructura fizică/virtuală pe care rulează cluster-ul K8s.
-
-| Tool | Rol | Detalii |
-|------|-----|---------|
-| [KVM / libvirt](https://www.linux-kvm.org/) | Hypervisor Linux | Mașini virtuale pe serverele dedicate (control-plane + workers). |
-| [Hyper-V](https://docs.microsoft.com/en-us/virtualization/hyper-v-on-windows/) | Hypervisor Windows | Alternativă pe mașinile cu Windows pentru lab-uri și developement local. |
-| [RKE2](https://rke2.io/) | Kubernetes distribution | Cluster K8s certifikat, optimizat pentru edge/environmente self-hosted. |
+| Tool | Role | Details |
+|------|------|---------|
+| [Floci](https://github.com/fiddi/floci) | Local AWS Emulator | Local AWS alternative for labs and learning — S3, DynamoDB, IAM, EC2, Lambda, and more. |
+| [Cloudflare Pages](https://pages.cloudflare.com/) | Frontend Hosting | Production hosting for the React/Vite SPA. Global CDN, automatic CI from git. |
+| [Render](https://render.com/) | API Hosting | Hosts Node.js micro-APIs (AstrologyAPI, BookingAPI, PaymentAPI). Automatic builds from git. |
+| [Cloudflare R2](https://developers.cloudflare.com/r2/) | Object Storage | S3-compatible bucket for PDFs, images, and static assets. Zero egress fees. |
+| [Supabase](https://supabase.com/) | PostgreSQL Database | Alternative to D2 for structured data with built-in auth. Used in select contexts. |
+| [Cloudflare D1](https://developers.cloudflare.com/d1/) | SQLite Edge Database | D1 backs `event_attendees` (events) — a serverless SQLite database via Cloudflare. |
+| [Tailscale](https://tailscale.com/) | Peer-to-Peer VPN | Secure private networking between machines without public exposure. |
+| [Tailscale MagicDNS](https://tailscale.com/kb/1081/magicdns) | Internal Mesh DNS | Automatic hostname resolution across the Tailscale network (`*.ts.net`). |
+| [Doppler](https://doppler.com/) | Secret Manager / Vault | Centralised management of environment variables and secrets across all environments (dev / staging / prod). |
+| [GitHub Actions](https://github.com/features/actions) | CI/CD Pipeline | Automations for linting, testing, security scans, Docker image builds, and deployments. |
+| [GitHub Packages](https://github.com/features/packages) | Artifact & Image Registry | Private Docker image and npm package registry (`ghcr.io`). |
+| [GitHub CodeQL](https://codeql.github.com/) | Static Security Analysis | SAST integration in GitHub — detects vulnerabilities in source code. |
+| [Semgrep](https://semgrep.dev/) | Static Code Scanner | Custom rules for project-specific catch-points (not just security). |
+| [Trivy](https://github.com/aquasecurity/trivy) | Container & Config Scanner | Vulnerability scanning for Docker images and Kubernetes / Helm configurations. |
+| [Gitleaks](https://github.com/gitleaks/gitleaks) | Secret Leak Scanner | Detects accidentally committed API keys, tokens, and other secrets in source code. |
 
 ---
 
-## 🛠️ Infrastructure as Code & Config
+## 💳 External Services & Integrations
 
-Tooluri pentru definirea și gestiunea infrastructurii ca cod.
+Third-party services integrated into the application for specific functionality.
 
-| Tool | Rol | Detalii |
-|------|-----|---------|
-| [Ansible](https://docs.ansible.com/) | Configurare servere | Playbook-uri pentru setup-ul nodurilor RKE2 (prerequisites, server/agent roles). |
-| [Terraform](https://www.terraform.io/) | Infrastruktură definită ca cod | Module reutilizabile pentru KVM VMs și resurse AWS (lab-uri Floci). |
-| [Helm](https://helm.sh/) | Templetizare Kubernetes | Chart `astrolumina` cu values per environment (dev/staging/production). |
-| [ArgoCD](https://argoproj.github.io/cd/) | GitOps CD pentru K8s | Sincronizare automată a stării Kubernetes cu repo-ul Git. |
-| [Traefik](https://traefik.io/) | Ingress controller | Routing HTTP/HTTPS, middleware, TLS auto, dashboard. Pentru K8s și Docker Compose. |
-
----
-
-## 🐳 Containerizare & Orchestare
-
-Tooluri pentru construirea și rularea containerelor.
-
-| Tool | Rol | Detalii |
-|------|-----|---------|
-| [Docker](https://www.docker.com/) | Containerizare | Build imagini, compose files, development local. |
-| [Podman](https://podman.io/) | Containerizare daemonless | Alternativă la Docker (rootless, compatible cu Docker CLI). |
-| [Kubernetes](https://kubernetes.io/) | Orchestare containere | Cluster RKE2 cu blue-green deployments, HPA, NetworkPolicies. |
-| [Prometheus](https://prometheus.io/) | Metrici & alerting | Scraping metrici de la toate serviciile (Node Exporter, cAdvisor, custom). |
-| [Grafana](https://grafana.com/) | Dashboard metrici | Vizualizare dashboards pentru toate mediile (Uptime, Error Rate, RPS). |
+| Service | Role | Details |
+|---------|------|---------|
+| [Stripe](https://stripe.com/) | Payment Processor | Originally integrated; gradually migrated to Revolut Pay for direct payments. |
+| [Revolut Pay](https://revolut.com/business/features/revolut-pay) | Payment Processor | Primary payment provider. Merchant API + Embedded Checkout (Revolut JS SDK). |
+| [Resend](https://resend.com/) | Email Delivery | Transactional emails for booking confirmations and digital product delivery. |
+| [Cal.com](https://cal.com/) | Booking System | Syncs available time slots for consultations (consumed by BookingAPI). |
+| [Sentry](https://sentry.io/) | Error Tracking & Tracing | Real-time error monitoring, performance tracing, and alerting across all environments. |
+| [PostHog](https://posthog.com/) | Analytics & Logging | (not yet integrated) Open-source analytics platform for user-event tracking and performance monitoring. |
+| [RapidAPI — Astrologer](https://rapidapi.com/) | Astrology API | Third-party astrology computation service accessed via RapidAPI (consumed by AstrologyAPI). |
 
 ---
 
-## 🧱 Stack Aplicații
+## 🖥️ Virtualisation & Servers
 
-Tehnologiile folosite în fiecare aplicație din stackul AstroLumina.
+Physical / virtual infrastructure powering the Kubernetes cluster.
 
-| Level | Tech | Detalii |
+| Tool | Role | Details |
+|------|------|---------|
+| [KVM / libvirt](https://www.linux-kvm.org/) | Linux Hypervisor | Virtual machines on dedicated servers (control-plane + workers). |
+| [Hyper-V](https://learn.microsoft.com/en-us/virtualization/hyper-v-on-windows/) | Windows Hypervisor | Alternative on Windows hosts for labs and local development. |
+| [RKE2](https://rke2.io/) | Kubernetes Distribution | Certified K8s distribution optimised for edge and self-hosted environments. |
+
+---
+
+## 🛠️ Infrastructure as Code & Configuration
+
+Tooling for defining and managing infrastructure declaratively.
+
+| Tool | Role | Details |
+|------|------|---------|
+| [Ansible](https://docs.ansible.com/) | Server Configuration | Playbooks for RKE2 node setup — prerequisites, server and agent roles. |
+| [Terraform](https://www.terraform.io/) | Infrastructure as Code | Reusable modules for KVM VMs and AWS resources (Floci labs). |
+| [Helm](https://helm.sh/) | Kubernetes Templating | `astrolumina` chart with per-environment values (dev / staging / production). |
+| [ArgoCD](https://argoproj.github.io/cd/) | GitOps CD for K8s | Automatic synchronisation of Kubernetes state from Git. |
+| [Traefik](https://traefik.io/) | Ingress Controller | HTTP/HTTPS routing, middleware, auto-TLS, and dashboard. Used in both K8s and Docker Compose. |
+
+---
+
+## 🐳 Containerisation & Orchestration
+
+Tooling for building and running containers.
+
+| Tool | Role | Details |
+|------|------|---------|
+| [Docker](https://www.docker.com/) | Containerisation | Image builds, Compose files, local development. |
+| [Podman](https://podman.io/) | Daemonless Containers | Docker-compatible alternative (rootless, CLI-compatible). |
+| [Kubernetes](https://kubernetes.io/) | Container Orchestration | RKE2 cluster with blue-green deployments, HPA, and NetworkPolicies. |
+| [Prometheus](https://prometheus.io/) | Metrics & Alerting | Metric scraping from all services (Node Exporter, cAdvisor, custom exporters). |
+| [Grafana](https://grafana.com/) | Metrics Dashboards | Visual dashboards across all environments (Uptime, Error Rate, RPS). |
+
+---
+
+## 🧱 Application Stack
+
+Technologies used in each application across the AstroLumina stack.
+
+| Layer | Tech | Details |
 |-------|------|---------|
-| **Frontend** | [React](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/) | Aplicație spa cu rutare React Router, tipuri stricte TS. |
-| **Build** | [Vite](https://vitejs.dev/) | Bundler rapid, HMR, optimize build. |
-| **Styling** | [Tailwind CSS](https://tailwindcss.com/) | Utility-first CSS, dark theme cosmic. |
-| **Backend (toate API-urile)** | [Node.js](https://nodejs.org/) + [Express](https://expressjs.com/) | Servere HTTP REST, TypeScript, Zod validation. |
-| **Database clients** | [Cloudflare D1](https://developers.cloudflare.com/d1/) + [R2 SDK](https://developers.cloudflare.com/r2/) | Interacțiune cu D1 (SQLite) și R2 (S3-compatible) direct din Node. |
-| **Monitoring** | [Sentry](https://sentry.io/) + [Prometheus](https://prometheus.io/) | Erori + metrici custom per serviciu. |
-| **Payment** | [Revolut Checkout SDK](https://developer.revolut.com/docs/sdks/merchant-web-sdk/payment-methods/embedded-checkout) | Embedded checkout cu card, Google Pay, Apple Pay, Revolut Pay. |
-| **Email** | [Resend](https://resend.com/) | API emailuri transactionale (confirmări booking, livrare produse). |
+| **Frontend** | [React](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/) | SPA with React Router, strict TypeScript typing. |
+| **Build** | [Vite](https://vitejs.dev/) | Fast bundler with HMR and optimised production builds. |
+| **Styling** | [Tailwind CSS](https://tailwindcss.com/) | Utility-first CSS with a dark cosmic theme. |
+| **Backend (all APIs)** | [Node.js](https://nodejs.org/) + [Express](https://expressjs.com/) | REST HTTP servers in TypeScript with Zod validation. |
+| **Database clients** | [Cloudflare D1](https://developers.cloudflare.com/d1/) + [R2 SDK](https://developers.cloudflare.com/r2/) | Direct interaction with D1 (SQLite) and R2 (S3-compatible) from Node. |
+| **Monitoring** | [Sentry](https://sentry.io/) + [Prometheus](https://prometheus.io/) | Error tracking + custom per-service metrics. |
+| **Payments** | [Revolut Checkout SDK](https://developer.revolut.com/docs/sdks/merchant-web-sdk/payment-methods/embedded-checkout) | Embedded checkout supporting card, Google Pay, Apple Pay, and Revolut Pay. |
+| **Email** | [Resend](https://resend.com/) | Transactional email API for booking confirmations and product delivery. |
 
 ---
 
-## 📊 Schema arhitecturală simplificată
+## 📊 Simplified Architecture Diagram
 
 ```
 ┌─────────────────────────────────────────────────────────┐
-│                     Cloudflare Pages                      │
-│                  (Frontend React/Vite/Tailwind)           │
-│           SPA · Revolut Embedded Checkout · Sentry        │
+│                   Cloudflare Pages                       │
+│              (Frontend — React / Vite / Tailwind)         │
+│        SPA · Revolut Embedded Checkout · Sentry           │
 └──────────────────────┬──────────────────────────────────┘
                        │ HTTPS
 ┌──────────────────────▼──────────────────────────────────┐
-│                    Traefik Ingress                        │
-│              (K8s / Docker Compose)                       │
+│                   Traefik Ingress                         │
+│               (K8s / Docker Compose)                      │
 └──────┬──────────────┬──────────────┬─────────────────────┘
        │              │              │
 ┌──────▼──────┐ ┌─────▼─────┐ ┌─────▼──────────┐
 │ AstrologyAPI│ │BookingAPI │ │  PaymentAPI    │
-│  Node/Express│ │ Node/Express│ │ Node/Express   │
-│ RapidAPI    │ │ Cal.com   │ │ Revolut API    │
-│ Sentry      │ │ Resend    │ │ Sentry         │
+│ Node/Express │ │Node/Express│ │ Node/Express   │
+│  RapidAPI   │ │  Cal.com  │ │ Revolut API    │
+│   Sentry    │ │  Resend   │ │   Sentry       │
 └──────┬──────┘ └─────┬─────┘ └─────┬──────────┘
        │              │              │
 ┌──────▼──────────────▼──────────────▼──────────┐
 │              RKE2 Kubernetes Cluster             │
 │  ┌──────────┐  ┌──────────┐  ┌──────────────┐  │
-│  │ Control   │  │ Worker 01 │  │  Worker 02   │  │
-│  │  Plane    │  │ (blue)   │  │  (green)     │  │
+│  │ Control  │  │ Worker 01 │  │  Worker 02   │  │
+│  │  Plane   │  │  (blue)  │  │  (green)     │  │
 │  └──────────┘  └──────────┘  └──────────────┘  │
-│  ArgoCD · Helm · Prometheus · Grafana           │
+│        ArgoCD · Helm · Prometheus · Grafana      │
 └─────────────────────────────────────────────────┘
        │              │              │
 ┌──────▼──────┐ ┌─────▼─────┐ ┌─────▼──────────┐
-│  Cloudflare  │ │  Cloudflare│ │   Doppler      │
-│    R2        │ │    D1      │ │  (secrets)     │
-│ (PDFs/img)   │ │(event_*)  │ │                │
+│  Cloudflare  │ │ Cloudflare│ │   Doppler      │
+│     R2       │ │    D1     │ │  (secrets)     │
+│  (PDFs/imgs) │ │(events)   │ │                │
 └──────────────┘ └───────────┘ └────────────────┘
 ```
