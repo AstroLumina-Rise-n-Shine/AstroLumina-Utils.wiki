@@ -116,37 +116,35 @@ Technologies used in each application across the AstroLumina stack.
 
 ## 📊 Simplified Architecture Diagram
 
-```
-┌─────────────────────────────────────────────────────────┐
-│                   Cloudflare Pages                       │
-│              (Frontend — React / Vite / Tailwind)         │
-│        SPA · Revolut Embedded Checkout · Sentry           │
-└──────────────────────┬──────────────────────────────────┘
-                       │ HTTPS
-┌──────────────────────▼──────────────────────────────────┐
-│                   Traefik Ingress                         │
-│               (K8s / Docker Compose)                      │
-└──────┬──────────────┬──────────────┬─────────────────────┘
-       │              │              │
-┌──────▼──────┐ ┌─────▼─────┐ ┌─────▼──────────┐
-│ AstrologyAPI│ │BookingAPI │ │  PaymentAPI    │
-│ Node/Express │ │Node/Express│ │ Node/Express   │
-│  RapidAPI   │ │  Cal.com  │ │ Revolut API    │
-│   Sentry    │ │  Resend   │ │   Sentry       │
-└──────┬──────┘ └─────┬─────┘ └─────┬──────────┘
-       │              │              │
-┌──────▼──────────────▼──────────────▼──────────┐
-│              RKE2 Kubernetes Cluster             │
-│  ┌──────────┐  ┌──────────┐  ┌──────────────┐  │
-│  │ Control  │  │ Worker 01 │  │  Worker 02   │  │
-│  │  Plane   │  │  (blue)  │  │  (green)     │  │
-│  └──────────┘  └──────────┘  └──────────────┘  │
-│        ArgoCD · Helm · Prometheus · Grafana      │
-└─────────────────────────────────────────────────┘
-       │              │              │
-┌──────▼──────┐ ┌─────▼─────┐ ┌─────▼──────────┐
-│  Cloudflare  │ │ Cloudflare│ │   Doppler      │
-│     R2       │ │    D1     │ │  (secrets)     │
-│  (PDFs/imgs) │ │(events)   │ │                │
-└──────────────┘ └───────────┘ └────────────────┘
+```mermaid
+flowchart TD
+    CF["Cloudflare Pages\nFrontend — React / Vite / Tailwind\nSPA · Revolut Checkout · Sentry"]
+    TF["Traefik Ingress\nK8s / Docker Compose"]
+
+    subgraph K8S["RKE2 Kubernetes Cluster"]
+        CP["Control Plane"]
+        W1["Worker 01\nblue"]
+        W2["Worker 02\ngreen"]
+        ARGO["ArgoCD · Helm"]
+        MON["Prometheus · Grafana"]
+    end
+
+    AA["AstrologyAPI\nNode/Express · RapidAPI · Sentry"]
+    BA["BookingAPI\nNode/Express · Cal.com · Resend"]
+    PA["PaymentAPI\nNode/Express · Revolut API · Sentry"]
+
+    R2["Cloudflare R2\nPDFs · Images"]
+    D1["Cloudflare D1\nevent_attendees"]
+    DP["Doppler\nSecrets"]
+
+    CF -->|HTTPS| TF
+    TF --> AA
+    TF --> BA
+    TF --> PA
+    AA --> K8S
+    BA --> K8S
+    PA --> K8S
+    K8S --> R2
+    K8S --> D1
+    K8S --> DP
 ```
