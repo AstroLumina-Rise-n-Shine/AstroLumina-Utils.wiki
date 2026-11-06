@@ -50,6 +50,7 @@ Third-party services integrated into the application for specific functionality.
 | [Stripe](https://stripe.com/) | Payment Processor | Originally integrated; gradually migrated to Revolut Pay for direct payments. |
 | [Revolut Pay](https://revolut.com/business/features/revolut-pay) | Payment Processor | Primary payment provider. Merchant API + Embedded Checkout (Revolut JS SDK). |
 | [Clerk](https://clerk.com/) | Authentification & User Management | Clerk provides full-stack authentication and user management with products such as Organizations, Billing, and more. |
+| [Botpress](https://botpress.com/) | Chatbot AI | Chatbot AI embedd în Frontend (dreapta jos) pentru asistență vizitatori, integrat prin Webchat SDK. |
 | [Resend](https://resend.com/) | Email Delivery | Transactional emails for booking confirmations and digital product delivery. |
 | [Cal.com](https://cal.com/) | Booking System | Syncs available time slots for consultations (consumed by BookingAPI). |
 | [Sentry](https://sentry.io/) | Error Tracking & Tracing | Real-time error monitoring, performance tracing, and alerting across all environments. |
